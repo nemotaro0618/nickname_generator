@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>강호의 별호 생성기</title>
+    <style>
+        body {
+            font-family: 'Noto Serif KR', serif;
+            background-color: #1a1a1a;
+            color: #e0e0e0;
+            text-align: center;
+            padding-top: 100px;
+            margin: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #262626;
+            padding: 50px 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            border: 1px solid #3d3d3d;
+        }
+        h1 {
+            font-size: 28px;
+            color: #d4af37; /* 황금빛 무협 느낌 색상 */
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        p.subtitle {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 40px;
+        }
+        button {
+            padding: 12px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            background-color: #8b0000; /* 짙은 혈색/적색 */
+            color: white;
+            border: 1px solid #a00;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+        button:hover {
+            background-color: #b22222;
+            box-shadow: 0 4px 10px rgba(139,0,0,0.5);
+        }
+        #result-box {
+            margin-top: 50px;
+            min-height: 120px;
+        }
+        #nickname {
+            font-size: 42px;
+            font-weight: 900;
+            color: #ffffff;
+            margin: 0;
+            letter-spacing: 5px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+        #meaning {
+            margin-top: 15px;
+            font-size: 18px;
+            color: #b0c4de;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>닉네임 생성기</h1>
+        <p class="subtitle">당신만의 무협 별호를 생성해보세요.</p>
+        
+        <button onclick="generateNickname()">무협닉 생성하기</button>
+        
+        <div id="result-box">
+            <div id="nickname">- - - -</div>
+            <div id="meaning">버튼을 눌러 별호를 확인하십시오.</div>
+        </div>
+    </div>
+
+    <script>
+        function generateNickname() {
+            // 1. 색 (23개)
+            const colors = [
+                { han: "흑", mean: "검은" }, { han: "백", mean: "하얀" }, { han: "청", mean: "푸른" },
+                { han: "적", mean: "붉은" }, { han: "황", mean: "노란" }, { han: "홍", mean: "홍색의" },
+                { han: "묵", mean: "먹빛의" }, { han: "금", mean: "황금빛" }, { han: "은", mean: "은빛의" },
+                { han: "옥", mean: "비취빛" }, { han: "자", mean: "자줏빛" }, { han: "벽", mean: "청벽색의" },
+                { han: "현", mean: "아득한 검은" }, { han: "창", mean: "창공의" }, { han: "혈", mean: "핏빛의" },
+                { han: "설", mean: "눈처럼 하얀" }, { han: "염", mean: "불타는" }, { han: "비", mean: "신비로운" },
+                { han: "명", mean: "밝아오는" }, { han: "암", mean: "어두운" }, { han: "소", mean: "수수한 소박한" },
+                { han: "란", mean: "쪽빛의" }, { han: "외", mean: "쓸쓸한 외톨이의" }
+            ];
+
+            // 2. 속성 (24개)
+            const attributes = [
+                { han: "뢰", mean: "뇌전을 일으키며" }, { han: "풍", mean: "바람을 가르며" }, 
+                { han: "운", mean: "구름을 부리며" }, { han: "빙", mean: "빙결의 힘으로" },
+                { han: "암", mean: "어둠 속에서" }, { han: "광", mean: "빛의 속도로" }, 
+                { han: "독", mean: "독기를 뿜으며" }, { han: "무", mean: "안개처럼 나타나" },
+                { han: "음", mean: "음지의 기운으로" }, { han: "양", mean: "양지의 기운으로" }, 
+                { han: "화", mean: "불꽃을 튀기며" }, { han: "수", mean: "물 흐르듯" },
+                { han: "신", mean: "신령스러운 기운으로" }, { han: "마", mean: "마성의 기운으로" }, 
+                { han: "혼", mean: "영혼을 뒤흔들며" }, { han: "천", mean: "하늘의 뜻을 받들어" },
+                { han: "환", mean: "환영을 만들어내며" }, { han: "단", mean: "치명적인 기운으로" },
+                { han: "성", mean: "별빛을 수놓으며" }, { han: "강", mean: "강철같이 단단하게" },
+                { han: "몽", mean: "꿈결처럼 몽환적으로" }, { han: "진", mean: "지진을 일으키며" },
+                { han: "령", mean: "신령스럽게" }, { han: "심", mean: "심연의 기운으로" }
+            ];
+
+            // 3. 무기 및 동물 (27개)
+            const weaponsAndBeasts = [
+                // 무기류
+                { han: "검", mean: "검을 쓰는" }, { han: "도", mean: "도를 쓰는" }, 
+                { han: "창", mean: "창을 다루는" }, { han: "권", mean: "권법을 펼치는" },
+                { han: "장", mean: "장법을 구사하는" }, { han: "지", mean: "손가락으로 혈을 찌르는" }, 
+                { han: "선", mean: "부채를 휘두르는" }, { han: "궁", mean: "활을 쏘는" },
+                { han: "포", mean: "암기를 날리는" }, { han: "령", mean: "방울을 흔드는" },
+                { han: "척", mean: "자를 휘두르는" }, { han: "편", mean: "채찍을 쓰는" },
+                { han: "부", mean: "도끼를 쓰는" }, { han: "곤", mean: "곤봉을 쓰는" }, 
+                { han: "조", mean: "갈퀴손을 쓰는" },
+                // 동물류
+                { han: "용", mean: "용처럼 신비로운" }, { han: "호", mean: "호랑이처럼 맹렬한" }, 
+                { han: "봉", mean: "봉황처럼 고고한" }, { han: "학", mean: "학처럼 우아한" },
+                { han: "랑", mean: "늑대처럼 잔인한" }, { han: "응", mean: "매처럼 날카로운" }, 
+                { han: "구", mean: "현무처럼 묵직한" }, { han: "린", mean: "기린처럼 영험한" },
+                { han: "접", mean: "나비처럼 부드러운" }, { han: "작", mean: "참새처럼 날랜" },
+                { han: "묘", mean: "고양이처럼 영리한" }, { han: "연", mean: "제비처럼 가벼운" }
+            ];
+
+            // 4. 직위 및 신분 (23개)
+            const positions = [
+                { han: "제", mean: "황제" }, { han: "황", mean: "태황" }, { han: "왕", mean: "국왕" }, 
+                { han: "존", mean: "지존" }, { han: "신", mean: "투신" }, { han: "마", mean: "천마" }, 
+                { han: "괴", mean: "은거기인" }, { han: "선", mean: "신선" }, { han: "자", mean: "여성 고수" }, 
+                { han: "객", mean: "나그네" }, { han: "웅", mean: "패왕" }, { han: "귀", mean: "귀신" }, 
+                { han: "주", mean: "성주" }, { han: "사", mean: "조사" }, { han: "랑", mean: "화랑" }, 
+                { han: "협", mean: "대협" }, { han: "단", mean: "방주" }, { han: "의", mean: "신의" },
+                { han: "옹", mean: "노고수" }, { han: "령", mean: "군주" }, { han: "후", mean: "제후" },
+                { han: "걸", mean: "개방의 고수" }, { han: "비", mean: "여걸" }
+            ];
+
+            // 무작위 뽑기
+            const c = colors[Math.floor(Math.random() * colors.length)];
+            const a = attributes[Math.floor(Math.random() * attributes.length)];
+            const w = weaponsAndBeasts[Math.floor(Math.random() * weaponsAndBeasts.length)];
+            const p = positions[Math.floor(Math.random() * positions.length)];
+
+            // 글자 및 문장 결합
+            const nickname = `${c.han}${a.han}${w.han}${p.han}`;
+            const meaning = `"${c.mean} 상태로, ${a.mean} ${w.mean} 강호의 ${p.mean}"`;
+
+            // 화면에 갱신
+            document.getElementById("nickname").innerText = nickname;
+            document.getElementById("meaning").innerText = meaning;
+        }
+    </script>
+</body>
+</html>
